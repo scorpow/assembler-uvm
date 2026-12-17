@@ -1,0 +1,5 @@
+[
+    {"command": "const", "to": 1, "value": 10},
+    {"command": "const", "to": 0, "value": 5},
+    {"command": "div", "left": 1, "right": 2, "pointer": 0}
+]

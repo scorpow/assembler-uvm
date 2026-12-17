@@ -4,7 +4,7 @@ import pytest
 
 from assembler import assemble, read_source, translate
 from commands import decode, encode
-from interpreter import Machine, parse_range, write_dump
+from interpreter import Machine, divide, parse_range, write_dump
 
 
 def run_program(program):
@@ -48,6 +48,30 @@ def test_copy_array():
 
     assert machine.memory[100:105] == [5, 12, 87, 400, 2047]
     assert machine.memory[110:115] == [5, 12, 87, 400, 2047]
+
+
+@pytest.mark.parametrize("left, right, expected", [
+    (100, 5, 20),
+    (100, 7, 14),
+    (5, 10, 0),
+    (0, 3, 0),
+    (4294967295, 2, 2147483647),
+])
+def test_divide(left, right, expected):
+    assert divide(left, right) == expected
+
+
+def test_division_program():
+    machine = run_program(read_source("programs/division.json"))
+
+    assert machine.memory[10:14] == [20, 14, 0, 2147483647]
+
+
+def test_division_by_zero():
+    program = read_source("programs/errors/division_by_zero.json")
+
+    with pytest.raises(ValueError, match="деление на ноль"):
+        run_program(program)
 
 
 @pytest.mark.parametrize("command", [

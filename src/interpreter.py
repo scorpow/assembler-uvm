@@ -5,9 +5,17 @@ import csv
 import sys
 from pathlib import Path
 
-from commands import CONST, READ, WRITE, decode
+from commands import CONST, DIV, READ, WRITE, decode
 
 MEMORY_SIZE = 65536
+
+
+def divide(left, right):
+    """Разделить нацело, остаток отбросить."""
+    if not right:
+        raise ValueError("деление на ноль")
+
+    return left // right
 
 
 class Machine:
@@ -43,8 +51,9 @@ class Machine:
         elif opcode == WRITE:
             address = self.load(fields["D"]) + fields["B"]
             self.store(address, self.load(fields["C"]))
-        else:
-            raise ValueError(f"команда {opcode} пока не поддерживается")
+        elif opcode == DIV:
+            result = divide(self.load(fields["B"]), self.load(fields["D"]))
+            self.store(self.load(fields["C"]), result)
 
     def run(self):
         """Выполнить все команды программы."""
