@@ -2,7 +2,13 @@
 
 import pytest
 
-from assembler import format_fields, read_source, translate
+from assembler import (
+    assemble,
+    format_bytes,
+    read_source,
+    translate,
+    write_binary,
+)
 
 
 def test_spec_fields():
@@ -16,8 +22,26 @@ def test_spec_fields():
     ]
 
 
-def test_format_fields():
-    assert format_fields({"A": 0, "B": 34, "C": 212}) == "A=0, B=34, C=212"
+def test_spec_bytes():
+    program = translate(read_source("programs/spec_test.json"))
+
+    assert assemble(program) == bytes([
+        0x20, 0x02, 0x00, 0x00, 0x35, 0x00, 0x00, 0x00,
+        0xBE, 0x00, 0x00, 0x00, 0x8F, 0x00, 0x00,
+        0x91, 0x23, 0x03, 0x00, 0x00, 0x7C, 0x0D, 0x00, 0x00,
+        0xAC, 0x18, 0x00, 0x00, 0xE7, 0x00, 0x00, 0x65, 0x01, 0x00, 0x00,
+    ])
+
+
+def test_format_bytes():
+    assert format_bytes(bytes([0x20, 0x02])) == "0x20, 0x02"
+
+
+def test_write_binary(tmp_path):
+    path = tmp_path / "build" / "program.bin"
+    write_binary(path, b"\x20\x02")
+
+    assert path.read_bytes() == b"\x20\x02"
 
 
 def test_operand_limits():

@@ -3,8 +3,9 @@
 import argparse
 import json
 import sys
+from pathlib import Path
 
-from commands import COMMANDS
+from commands import COMMANDS, encode
 
 
 def parse_arguments():
@@ -92,9 +93,21 @@ def translate(program):
     return result
 
 
-def format_fields(fields):
-    """Записать поля команды так же, как в спецификации УВМ."""
-    return ", ".join(f"{name}={value}" for name, value in fields.items())
+def assemble(program):
+    """Перевести промежуточное представление в машинный код."""
+    return b"".join(encode(fields) for fields in program)
+
+
+def format_bytes(data):
+    """Записать байты так же, как в спецификации УВМ."""
+    return ", ".join(f"0x{byte:02X}" for byte in data)
+
+
+def write_binary(path, code):
+    """Сохранить машинный код в двоичный файл."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(code)
 
 
 def main():
@@ -103,16 +116,18 @@ def main():
 
     try:
         program = translate(read_source(args.source))
+        code = assemble(program)
+        write_binary(args.output, code)
     except ValueError as error:
         sys.exit(f"Ошибка: {error}")
     except OSError as error:
         sys.exit(f"Ошибка: не удалось открыть файл {error.filename}")
 
-    print("Переведено команд:", len(program))
+    print("Размер двоичного файла:", len(code), "байт")
 
     if args.test:
         for fields in program:
-            print(format_fields(fields))
+            print(format_bytes(encode(fields)))
 
 
 if __name__ == "__main__":
