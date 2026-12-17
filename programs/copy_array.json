@@ -1,0 +1,18 @@
+[
+    {"command": "const", "to": 100, "value": 5},
+    {"command": "const", "to": 101, "value": 12},
+    {"command": "const", "to": 102, "value": 87},
+    {"command": "const", "to": 103, "value": 400},
+    {"command": "const", "to": 104, "value": 2047},
+    {"command": "const", "to": 1, "value": 110},
+    {"command": "read", "to": 0, "from": 100},
+    {"command": "write", "from": 0, "pointer": 1, "offset": 0},
+    {"command": "read", "to": 0, "from": 101},
+    {"command": "write", "from": 0, "pointer": 1, "offset": 1},
+    {"command": "read", "to": 0, "from": 102},
+    {"command": "write", "from": 0, "pointer": 1, "offset": 2},
+    {"command": "read", "to": 0, "from": 103},
+    {"command": "write", "from": 0, "pointer": 1, "offset": 3},
+    {"command": "read", "to": 0, "from": 104},
+    {"command": "write", "from": 0, "pointer": 1, "offset": 4}
+]

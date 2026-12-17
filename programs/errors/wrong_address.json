@@ -1,0 +1,3 @@
+[
+    {"command": "read", "to": 1, "from": 65536}
+]

@@ -1,5 +1,8 @@
 """Описание команд учебной виртуальной машины."""
 
+OPCODE_BITS = 4
+MAX_OPCODE = 2 ** OPCODE_BITS - 1
+
 CONST = 0
 WRITE = 1
 DIV = 12
@@ -56,3 +59,22 @@ def encode(fields):
         value |= fields[letter] << start
 
     return value.to_bytes(command["size"], "little")
+
+
+def decode(code, address):
+    """Перевести байты команды в поля и узнать её размер."""
+    opcode = code[address] & MAX_OPCODE
+    command = find_command(opcode)
+    size = command["size"]
+    data = code[address:address + size]
+
+    if len(data) < size:
+        raise ValueError("двоичный файл содержит неполную команду")
+
+    value = int.from_bytes(data, "little")
+    fields = {"A": opcode}
+
+    for letter, _, start, bits in command["fields"]:
+        fields[letter] = value >> start & 2 ** bits - 1
+
+    return fields, size
