@@ -1,0 +1,4 @@
+[
+    {"command": "const", "to": 1, "value": 5},
+    {"command": "jump", "to": 10}
+]

@@ -1,0 +1,6 @@
+[
+    {"command": "const", "to": 34, "value": 212},
+    {"command": "read", "to": 11, "from": 572},
+    {"command": "write", "from": 3, "pointer": 863, "offset": 569},
+    {"command": "div", "left": 394, "right": 357, "pointer": 924}
+]
